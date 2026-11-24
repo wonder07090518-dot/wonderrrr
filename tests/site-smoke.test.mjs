@@ -3,7 +3,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 const read = file => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 const apps = ['wordisland','suishuiji','civic-snapshot','framemap','hoursproof','roadkind'];
-const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html'];
+const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html'];
 const publicPages = () => [...marketing, 'privacy.html', ...guides];
 const marketing = ['index.html','amazon-listing-images.html','etsy-listing-images.html','shopify-product-images.html','faq.html'];
 test('Wonder Lab homepage has fixed packages, samples and an accessible inquiry form', async () => {
@@ -65,8 +65,8 @@ test('public pages have distinct metadata, structured data and sitemap entries',
  for (const entry of entries) {
   const dates = [...entry.matchAll(/<lastmod>(.*?)<\/lastmod>/g)];
   assert.equal(dates.length, 1);
-  assert.ok(['2026-11-16','2026-11-17','2026-11-18'].includes(dates[0][1]));
-  if (publicPages().some(file => entry.includes(`<loc>https://www.wonderadlab.com/${file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file}</loc>`))) assert.equal(dates[0][1], /<loc>https:\/\/www\.wonderadlab\.com\/(?:etsy-listing-images\.html)?<\/loc>/.test(entry) ? '2026-11-18' : '2026-11-17');
+  assert.ok(['2026-11-16','2026-11-17','2026-11-18','2026-11-23'].includes(dates[0][1]));
+  if (publicPages().some(file => entry.includes(`<loc>https://www.wonderadlab.com/${file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file}</loc>`))) assert.equal(dates[0][1], /<loc>https:\/\/www\.wonderadlab\.com\/(?:amazon-listing-images\.html|guides\/|guides\/amazon-main-image-set\.html)<\/loc>/.test(entry) ? '2026-11-23' : /<loc>https:\/\/www\.wonderadlab\.com\/(?:etsy-listing-images\.html)?<\/loc>/.test(entry) ? '2026-11-18' : '2026-11-17');
  }
  assert.equal(JSON.parse(await read('site.webmanifest')).name,'Wonder Lab');
  assert.equal(JSON.parse(await read('site.webmanifest')).short_name,'Wonder Lab');
@@ -167,4 +167,17 @@ test('FAQ inquiry has generous spacing and navigation can wrap on phones', async
  assert.match(css, /\.text-hero \.faq\+p\{margin-top:56px;padding-top:8px\}/);
  assert.match(css, /nav\{flex-wrap:wrap/);
  assert.match(await read('faq.html'), /<\/details><\/div><p><a class="button primary" href="\/#inquire">Send an inquiry/);
+});
+
+test('Amazon image set guide and llms.txt cover required facts and links', async () => {
+ const html = await read('guides/amazon-main-image-set.html');
+ for (const fact of ['G1881', 'at least 85%', 'RGB 255, 255, 255', '1000 px', 'contains-synthetic-performer', 'dc:subject', 'XMP', 'https://sellercentral.amazon.com/seller-forums/discussions/t/aa0aee06-aff4-497a-a4b6-9b2ebe06f715', 'GFXHCHYZRGJRBZA5', 'href="/amazon-listing-images.html"', 'does not guarantee approval or sales']) assert.ok(html.includes(fact), fact);
+ assert.match(html, /1000 px is the minimum for zoom/);
+ assert.ok((await read('amazon-listing-images.html')).includes('href="/guides/amazon-main-image-set.html"'));
+ assert.ok((await read('guides/index.html')).includes('href="/guides/amazon-main-image-set.html"'));
+ assert.match(html, /before upload|before adding them to listings/);
+ const llms = await read('llms.txt');
+ for (const value of ['Wonder Lab', 'https://www.wonderadlab.com/', 'US$19', 'US$59', 'US$129']) assert.ok(llms.includes(value));
+ for (const guide of guides) assert.ok(llms.includes(`https://www.wonderadlab.com/${guide === 'guides/index.html' ? 'guides/' : guide}`));
+ assert.doesNotMatch(llms, /Stripe|checkout|admin|payment\.html/i);
 });
