@@ -173,6 +173,7 @@ test('Amazon image set guide and llms.txt cover required facts and links', async
  const html = await read('guides/amazon-main-image-set.html');
  for (const fact of ['G1881', 'at least 85%', 'RGB 255, 255, 255', '1000 px', 'contains-synthetic-performer', 'dc:subject', 'XMP', 'https://sellercentral.amazon.com/seller-forums/discussions/t/aa0aee06-aff4-497a-a4b6-9b2ebe06f715', 'GFXHCHYZRGJRBZA5', 'href="/amazon-listing-images.html"', 'does not guarantee approval or sales']) assert.ok(html.includes(fact), fact);
  assert.match(html, /1000 px is the minimum for zoom/);
+ assert.match(html, /Across images[\s\S]*at least 85% product fill/);
  assert.ok((await read('amazon-listing-images.html')).includes('href="/guides/amazon-main-image-set.html"'));
  assert.ok((await read('guides/index.html')).includes('href="/guides/amazon-main-image-set.html"'));
  assert.match(html, /before upload|before adding them to listings/);
