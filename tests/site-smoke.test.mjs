@@ -3,7 +3,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 const read = file => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 const apps = ['wordisland','suishuiji','civic-snapshot','framemap','hoursproof','roadkind'];
-const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html'];
+const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html','guides/holiday-listing-photos.html','guides/christmas-pet-photo-tips.html'];
 const publicPages = () => [...marketing, 'privacy.html', ...guides];
 const marketing = ['index.html','amazon-listing-images.html','etsy-listing-images.html','shopify-product-images.html','faq.html','christmas-pet-portrait.html'];
 test('Wonder Lab homepage has fixed packages, samples and an accessible inquiry form', async () => {
@@ -203,4 +203,25 @@ test('Christmas pet portrait page is inquiry-only with a free watermarked previe
  assert.match(html, /not an instant generator/);
  const config = JSON.parse(await read('vercel.json'));
  assert.ok(config.rewrites.some(x => x.source === '/christmas-pet-portrait' && x.destination === '/christmas-pet-portrait.html'));
+});
+
+test('new holiday guides stay useful, honest and linked', async () => {
+ const holiday = await read('guides/holiday-listing-photos.html');
+ const pet = await read('guides/christmas-pet-photo-tips.html');
+ const index = await read('guides/index.html');
+ assert.match(holiday, /without changing the product|Do not change the product/i);
+ assert.match(holiday, /https:\/\/sellercentral\.amazon\.com\/help\/hub\/reference\/external\/G1881/);
+ assert.match(holiday, /44297885802647/);
+ assert.match(holiday, /required unedited/);
+ assert.doesNotMatch(holiday, /guaranteed approval|guaranteed sales|Wonder Ad Lab/i);
+ assert.match(pet, /free, watermarked preview|free watermarked preview/i);
+ assert.match(pet, /US\$12/);
+ assert.match(pet, /not an instant generator/);
+ assert.match(pet, /SAMPLE/);
+ assert.match(pet, /href="\/christmas-pet-portrait/);
+ assert.doesNotMatch(pet, /Wonder Ad Lab|guaranteed likeness/i);
+ assert.ok(index.includes('href="/guides/holiday-listing-photos.html"'));
+ assert.ok(index.includes('href="/guides/christmas-pet-photo-tips.html"'));
+ assert.ok((await read('index.html')).includes('href="/guides/holiday-listing-photos.html"'));
+ assert.ok((await read('christmas-pet-portrait.html')).includes('href="/guides/christmas-pet-photo-tips.html"'));
 });
