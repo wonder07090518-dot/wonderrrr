@@ -134,7 +134,7 @@ test('guides share branding, complete social metadata, schema and accessible nav
  for (const file of guides) {
   const html = await read(file);
   assert.match(html, /<html lang="en"(?: data-theme="[a-z]+")?>/);
-  assert.ok(html.includes(header)); assert.ok(html.includes(footer));
+  assert.ok(html.includes(header)); if (file !== 'guides/christmas-pet-photo-tips.html') assert.ok(html.includes(footer)); else assert.match(html, /For pet portraits, the studio sends a PayPal payment link/);
   assert.match(html, /class="skip" href="#main"/);
   assert.match(html, /<main id="main">/);
   assert.match(html, /href="\/wonder-lab.css"/);
@@ -190,11 +190,11 @@ test('Amazon image set guide and llms.txt cover required facts and links', async
 test('Christmas pet portrait page is inquiry-only with a free watermarked preview', async () => {
  const html = await read('christmas-pet-portrait.html');
  assert.match(html, /free watermarked preview/i);
- assert.match(html, /US\$12/);
- assert.match(html, /PayPal invoice/);
- assert.match(html, /Goods &amp; Services|Goods & Services/);
+ assert.match(html, /US\$9–12/);
+ assert.match(html, /PayPal payment link/);
+ assert.doesNotMatch(html, /PayPal invoice|Goods &amp; Services|Goods & Services|Friends &amp; Family|Friends & Family/i);
  assert.match(html, /not a printed card/);
- assert.match(html, /SAMPLE \/ Example — not a client project/);
+ assert.match(html, /SAMPLE \/ AI-generated example — not a client’s pet/);
  assert.match(html, /action="\/api\/inquiry"/);
  assert.match(html, /name="formStarted"/);
  assert.match(html, /value="ChristmasPet"/);
@@ -215,7 +215,8 @@ test('new holiday guides stay useful, honest and linked', async () => {
  assert.match(holiday, /required unedited/);
  assert.doesNotMatch(holiday, /guaranteed approval|guaranteed sales|Wonder Ad Lab/i);
  assert.match(pet, /free, watermarked preview|free watermarked preview/i);
- assert.match(pet, /US\$12/);
+ assert.match(pet, /US\$9–12/);
+ assert.match(pet, /PayPal payment link/);
  assert.match(pet, /not an instant generator/);
  assert.match(pet, /SAMPLE/);
  assert.match(pet, /href="\/christmas-pet-portrait/);

@@ -54,6 +54,21 @@ p:not(.eyebrow){max-width:68ch}
 .hero-compare figcaption{text-transform:none;letter-spacing:.02em;font-size:12px;padding:10px 0 0}
 .pet-hero{padding-block:90px 80px}
 .pet-hero h1{font-size:clamp(44px,5.2vw,70px)}
+/* Christmas pet page: copy and the sample pair share the row more evenly; the pair reads as one matted studio print. */
+.pet-hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:64px}
+.pet-hero h1{font-size:clamp(44px,4.6vw,64px);margin-bottom:30px}
+.nowrap{white-space:nowrap}
+.pet-hero .lead{font-size:21px;line-height:1.55;margin-bottom:26px}
+.pet-hero .pay-note{font-size:15px;line-height:1.7;padding-left:18px;border-left:1px solid var(--line-strong);margin-bottom:18px}
+.pet-hero .hero-copy>.fine{padding-left:19px}
+.pet-hero .hero-compare{padding:22px 22px 4px;border-radius:2px;outline:1px solid var(--line);outline-offset:6px;margin:6px}
+.pet-hero .hero-compare .sample-tag{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.pet-hero .hero-compare .sample-tag::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.pet-pair{gap:14px}
+.pet-pair img{padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:1px;max-height:none}
+.pet-hero .pet-pair figcaption{padding-top:12px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.pet-pair .pair-label{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:0;color:var(--ink)}
+.pet-hero .hero-compare .pair-note{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 
 /* Buttons */
 .button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 24px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);background:transparent;text-decoration:none;font-size:14.5px;font-weight:500;letter-spacing:.01em;cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
@@ -175,11 +190,14 @@ footer summary{justify-content:flex-start}
 .hero .hero-actions{order:6;margin-top:10px}
 .hero .fine{order:7}
 .hero .etsy-note{order:8}
+.pet-hero{grid-template-columns:1fr;gap:0}
 .pet-hero .hero-art{order:3}
 .pet-hero .lead{order:4}
 }
 .text-hero .fine{max-width:62ch}
 @media(max-width:600px){body{font-size:16px}.wrap{width:calc(100% - 40px)}.site-header{padding-block:22px}nav{font-size:13px;gap:10px 18px}h1{font-size:46px}h2{font-size:35px}.lead{font-size:20px}.hero{padding-top:44px}.hero h1{margin-bottom:20px}.pet-hero h1{font-size:40px}.hero-art{width:92%;margin-inline:auto}.art-label{left:-10px;bottom:56px;padding:11px 14px}.card{padding:24px}.form-grid{grid-template-columns:1fr}.comparison figcaption{font-size:11px}.footer-top{display:grid;gap:14px}.text-hero h1{font-size:44px}.packages h3{font-size:46px}summary{font-size:19px}.etsy-comparison .comparison{grid-template-columns:1fr}.policy-note{padding-left:18px}.prose table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.prose th,.prose td{white-space:nowrap}}
+
+@media(max-width:600px){.pet-hero .hero-art{width:auto;margin:6px 6px 36px}.pet-hero .hero-compare{padding:14px 12px 2px;outline-offset:5px}.pet-hero .hero-compare .sample-tag{font-size:10px;letter-spacing:.1em;margin-bottom:12px}.pet-hero .hero-compare .sample-tag::after{display:none}.pet-pair{gap:8px}.pet-pair img{padding:3px}.pet-hero .pet-pair figcaption{font-size:12px}.pet-pair .pair-label{font-size:15px}.pet-hero .lead{font-size:19px}.pet-hero .pay-note{font-size:16px;padding-left:14px}.pet-hero .hero-copy>.fine{padding-left:0}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 

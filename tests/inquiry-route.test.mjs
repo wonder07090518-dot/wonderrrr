@@ -29,7 +29,13 @@ test('inquiry rejects too-fast or missing form timers and Test-style product spa
    assert.equal((await call({...valid, formStarted: 'soon'})).code,400);
    assert.equal((await call({...valid, product: 'Test', notes: ''})).code,400);
    assert.equal((await call({...valid, product: 'testing', notes: ''})).code,400);
+   // Historical self-tests: WL-20261117-5D3B and WL-20261201-3CA6, 5484, 10B9.
+   for (const field of ['product', 'name', 'notes']) for (const marker of ['SELFTEST-123', 'not a customer', 'not a real order', 'inquiry-test']) assert.equal((await call({...valid, [field]: `Example ${marker}`})).code, 400);
+   for (const email of ['77b27fc4bdf94ff2ae1e9ca8934dd648@mail.grokbot.com', 'wonder07090518+inquiry-test-20261117@gmail.com']) assert.equal((await call({...valid, email})).code, 400);
+   assert.equal((await call({...valid, formStarted: String(Date.now() - 8 * 86400000)})).code, 400);
    assert.equal(calls, 0);
+   for (const product of ['Pregnancy test kit', 'COVID test strips', 'Test tube vase', 'Water testing kit']) assert.equal((await call({...valid, product})).code, 200);
+   assert.equal((await call({...valid, notes: 'Please ignore the messy background behind the mug'})).code, 200);
   } finally { globalThis.fetch=original; }
  } finally { if(key===undefined)delete process.env.RESEND_API_KEY;else process.env.RESEND_API_KEY=key;if(from===undefined)delete process.env.MAIL_FROM;else process.env.MAIL_FROM=from; }
 });
@@ -57,6 +63,6 @@ test('inquiry sends Chinese studio notice and English confirmation with payment 
   let calls=0;globalThis.fetch=async()=>({ok:++calls===1});const partial=await call(valid);assert.equal(partial.code,200);assert.equal(partial.data.confirmationSent,false);
   sent.length=0;globalThis.fetch=async (url,options)=>{sent.push(JSON.parse(options.body));return {ok:true};};
   const pet=await call({...valid, platform:'Other', package:'ChristmasPet', product:'Maple, golden retriever', holidayScenes:''});
-  assert.equal(pet.code,200);assert.match(sent[0].text,/ChristmasPet US\$12/);assert.match(sent[1].text,/ChristmasPet — US\$12/);
+  assert.equal(pet.code,200);assert.match(sent[0].text,/ChristmasPet US\$9–12/);assert.match(sent[1].text,/ChristmasPet — US\$9–12/); assert.match(sent[1].text,/PayPal payment link/); assert.match(sent[1].text,/No payment is due now/); assert.match(sent[1].text,/unmarked file starts only after payment is confirmed/);
  } finally {globalThis.fetch=original;if(key===undefined)delete process.env.RESEND_API_KEY;else process.env.RESEND_API_KEY=key;if(from===undefined)delete process.env.MAIL_FROM;else process.env.MAIL_FROM=from;}
 });

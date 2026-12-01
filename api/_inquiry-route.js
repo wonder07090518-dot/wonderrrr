@@ -1,11 +1,13 @@
 import { randomBytes } from 'node:crypto';
-const packages = { Trial: 'US$19', Standard: 'US$59', Complete: 'US$129', ChristmasPet: 'US$12' };
+const packages = { Trial: 'US$19', Standard: 'US$59', Complete: 'US$129', ChristmasPet: 'US$9–12' };
 const platforms = new Set(['Amazon', 'Etsy', 'Shopify', 'Other']);
 const attempts = new Map();
 const windowMs = 5 * 60 * 1000;
 const minSubmitMs = 3000;
 const maxFormAgeMs = 7 * 24 * 60 * 60 * 1000;
 const terms = 'This is an inquiry only, not a payment. If accepted, Wonder Lab will send a PayPal invoice (Goods & Services). Work starts only after payment is confirmed. Please do not use Friends & Family.';
+// Historical self-tests: WL-20261117-5D3B and WL-20261201-3CA6, 5484, 10B9.
+const selfTestMarker = /\bselftest\b|\binquiry-test\b|not a customer|not a real order/i;
 const junkExact = new Set(['test','testing','tester','test test','abc','abcd','asdf','asdfg','qwer','qwerty','xxx','xyz','foo','bar','foobar','n/a','na','none','nil','null','dummy','sample','asdfasdf','aaa','aaaa','hello','hi','hey','ok','okay','idk','foo bar','123','1234','12345']);
 
 export function isJunkProduct(value) {
@@ -44,6 +46,7 @@ export default async function handler(req, res) {
     data[key] = (body[key] || '').trim();
     if (data[key].length > max || (key !== 'notes' && /[\r\n\x00]/.test(data[key]))) return res.status(400).json({ error: 'A field is too long or contains invalid characters.' });
   }
+  if ([data.product, data.name, data.notes].some(value => selfTestMarker.test(value)) || /@mail\.grokbot\.com$/i.test(data.email) || /^[^@]*\+inquiry-test[^@]*@/i.test(data.email)) return res.status(400).json({ error: 'Unable to accept this inquiry.' });
   if (data.holidayScenes && data.holidayScenes !== 'yes') return res.status(400).json({ error: 'Please check the inquiry fields and try again.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || !data.product || isJunkProduct(data.product) || !platforms.has(data.platform) || !Object.hasOwn(packages, data.package) || body.acknowledged !== 'yes') return res.status(400).json({ error: 'Please check your email, product, platform, package and inquiry acknowledgment.' });
   if (data.photoLink) {
@@ -59,7 +62,7 @@ export default async function handler(req, res) {
   const id = `WL-${new Date(now).toISOString().slice(0,10).replaceAll('-', '')}-${randomBytes(4).toString('hex').slice(0,4).toUpperCase()}`;
   const holiday = data.holidayScenes === 'yes' ? '是' : '否';
   const owner = `Wonder Lab 新询价：${id}\n邮箱：${data.email}\n姓名：${data.name || '未填写'}\n平台：${data.platform}\n套餐：${data.package} ${packages[data.package]}\n产品链接或名称：${data.product}\n需求：${data.notes || '未填写'}\n参考照片链接：${data.photoLink || '未填写'}\n节日场景：${holiday}\n\n这是询价，不是付款。若接单，工作室将通过 PayPal invoice（Goods & Services，商品与服务）收款；确认到账后才开工。请勿用亲友转账付款。\n客户已确认询价声明。\n\nWonder Lab`;
-  const customer = `Hello${data.name ? ` ${data.name}` : ''},\n\nThank you for contacting Wonder Lab. Your inquiry reference is ${id}.\nPlatform: ${data.platform}\nSelected package: ${data.package} — ${packages[data.package]}\nHoliday or seasonal scenes: ${data.holidayScenes === 'yes' ? 'requested' : 'not requested'}\n\n${terms}\n\nWe will review your brief and reply by email to confirm whether we can accept the project, the scope and timing. No payment is due now. Please check your inbox and spam folder.\n\nWonder Lab\nwonder07090518@gmail.com`;
+  const customer = `Hello${data.name ? ` ${data.name}` : ''},\n\nThank you for contacting Wonder Lab. Your inquiry reference is ${id}.\nPlatform: ${data.platform}\nSelected package: ${data.package} — ${packages[data.package]}\nHoliday or seasonal scenes: ${data.holidayScenes === 'yes' ? 'requested' : 'not requested'}\n\n${data.package === 'ChristmasPet' ? 'The first watermarked preview is free, usually emailed about 48 hours after a usable pet photo arrives. You can stop there. If you accept the preview, the unmarked high-resolution JPG or PNG costs a one-time US$9–12, with the exact amount confirmed by email and paid through a PayPal payment link sent by the studio. Work on the unmarked file starts only after payment is confirmed.' : terms}\n\nWe will review your brief and reply by email to confirm whether we can accept the project, the scope and timing. No payment is due now. Please check your inbox and spam folder.\n\nWonder Lab\nwonder07090518@gmail.com`;
   const send = async (to, subject, text, reply_to) => {
     const response = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(15000), headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `${id}-${to === data.email ? 'customer' : 'studio'}` }, body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], reply_to, subject, text }) });
     if (!response.ok) throw new Error('Email delivery failed');
