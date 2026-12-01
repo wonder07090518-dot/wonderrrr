@@ -3,7 +3,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 const read = file => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 const apps = ['wordisland','suishuiji','civic-snapshot','framemap','hoursproof','roadkind'];
-const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html','guides/holiday-listing-photos.html','guides/christmas-pet-photo-tips.html'];
+const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html','guides/holiday-listing-photos.html','guides/christmas-pet-photo-tips.html','guides/new-year-listing-photos.html','guides/seasonal-listing-brief.html'];
 const publicPages = () => [...marketing, 'privacy.html', ...guides];
 const marketing = ['index.html','amazon-listing-images.html','etsy-listing-images.html','shopify-product-images.html','faq.html','christmas-pet-portrait.html'];
 test('Wonder Lab homepage has fixed packages, samples and an accessible inquiry form', async () => {
@@ -68,10 +68,10 @@ test('public pages have distinct metadata, structured data and sitemap entries',
  for (const entry of entries) {
   const dates = [...entry.matchAll(/<lastmod>(.*?)<\/lastmod>/g)];
   assert.equal(dates.length, 1);
-  assert.ok(['2026-11-16','2026-11-17','2026-11-18','2026-11-23','2026-11-30'].includes(dates[0][1]));
+  assert.ok(['2026-11-16','2026-11-17','2026-11-18','2026-11-23','2026-11-30','2026-12-01'].includes(dates[0][1]));
   const loc = entry.match(/<loc>(.*?)<\/loc>/)[1];
   const publicLocs = publicPages().map(file => `https://www.wonderadlab.com/${file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file === 'christmas-pet-portrait.html' ? 'christmas-pet-portrait' : file}`);
-  if (publicLocs.includes(loc)) assert.equal(dates[0][1], '2026-11-30');
+  if (publicLocs.includes(loc)) assert.ok(['2026-11-30','2026-12-01'].includes(dates[0][1]));
  }
  assert.equal(JSON.parse(await read('site.webmanifest')).name,'Wonder Lab');
  assert.equal(JSON.parse(await read('site.webmanifest')).short_name,'Wonder Lab');
@@ -224,4 +224,21 @@ test('new holiday guides stay useful, honest and linked', async () => {
  assert.ok(index.includes('href="/guides/christmas-pet-photo-tips.html"'));
  assert.ok((await read('index.html')).includes('href="/guides/holiday-listing-photos.html"'));
  assert.ok((await read('christmas-pet-portrait.html')).includes('href="/guides/christmas-pet-photo-tips.html"'));
+});
+
+test('new year and brief guides stay useful and linked', async () => {
+ const ny = await read('guides/new-year-listing-photos.html');
+ const brief = await read('guides/seasonal-listing-brief.html');
+ const index = await read('guides/index.html');
+ assert.match(ny, /without changing the product|Do not alter how the product looks/i);
+ assert.match(ny, /G1881/);
+ assert.match(ny, /44297885802647/);
+ assert.match(ny, /required unedited/);
+ assert.doesNotMatch(ny, /guaranteed approval|Wonder Ad Lab|checkout/i);
+ assert.match(brief, /Send an inquiry/);
+ assert.match(brief, /G1881/);
+ assert.match(brief, /PayPal invoice/);
+ assert.doesNotMatch(brief, /Wonder Ad Lab|checkout|guaranteed approval/i);
+ assert.ok(index.includes('href="/guides/new-year-listing-photos.html"'));
+ assert.ok(index.includes('href="/guides/seasonal-listing-brief.html"'));
 });
