@@ -5,7 +5,7 @@ const read = file => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 const apps = ['wordisland','suishuiji','civic-snapshot','framemap','hoursproof','roadkind'];
 const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html'];
 const publicPages = () => [...marketing, 'privacy.html', ...guides];
-const marketing = ['index.html','amazon-listing-images.html','etsy-listing-images.html','shopify-product-images.html','faq.html'];
+const marketing = ['index.html','amazon-listing-images.html','etsy-listing-images.html','shopify-product-images.html','faq.html','christmas-pet-portrait.html'];
 test('Wonder Lab homepage has fixed packages, samples and an accessible inquiry form', async () => {
  const html = await read('index.html');
  assert.match(html, /<title>[^<]*Wonder Lab<\/title>/);
@@ -15,7 +15,7 @@ test('Wonder Lab homepage has fixed packages, samples and an accessible inquiry 
  assert.match(html, /SAMPLE \/ Example — not a client project/);
  assert.match(html, /cropped, muted study/);
  assert.match(html, /<form[^>]*action="\/api\/inquiry"[^>]*method="post"/);
- for (const field of ['email','name','platform','package','product','notes','photoLink','website','acknowledged']) assert.ok(html.includes(`name="${field}"`));
+ for (const field of ['email','name','platform','package','product','notes','photoLink','website','acknowledged','formStarted','holidayScenes']) assert.ok(html.includes(`name="${field}"`));
  assert.match(html, /<noscript>/);
  assert.match(html, /wonder-lab\.css/);
  assert.doesNotMatch(html, /script\.min\.js|site\.min\.css|<video/);
@@ -41,7 +41,7 @@ test('Etsy positioning explains the required photo and labels the illustration',
 test('public pages have distinct metadata, structured data and sitemap entries', async () => {
  const sitemap = await read('sitemap.xml'); const titles = new Set();
  for (const file of publicPages()) {
-  const html = await read(file);const path = file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file;
+  const html = await read(file);const path = file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file === 'christmas-pet-portrait.html' ? 'christmas-pet-portrait' : file;
   assert.ok(html.includes(`<link rel="canonical" href="https://www.wonderadlab.com/${path}">`));
   assert.match(html, /name="robots" content="index,follow,max-image-preview:large"/);
   assert.match(html, /name="description" content="[^"]+"/);
@@ -65,8 +65,10 @@ test('public pages have distinct metadata, structured data and sitemap entries',
  for (const entry of entries) {
   const dates = [...entry.matchAll(/<lastmod>(.*?)<\/lastmod>/g)];
   assert.equal(dates.length, 1);
-  assert.ok(['2026-11-16','2026-11-17','2026-11-18','2026-11-23'].includes(dates[0][1]));
-  if (publicPages().some(file => entry.includes(`<loc>https://www.wonderadlab.com/${file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file}</loc>`))) assert.equal(dates[0][1], /<loc>https:\/\/www\.wonderadlab\.com\/(?:amazon-listing-images\.html|guides\/|guides\/amazon-main-image-set\.html)<\/loc>/.test(entry) ? '2026-11-23' : /<loc>https:\/\/www\.wonderadlab\.com\/(?:etsy-listing-images\.html)?<\/loc>/.test(entry) ? '2026-11-18' : '2026-11-17');
+  assert.ok(['2026-11-16','2026-11-17','2026-11-18','2026-11-23','2026-11-30'].includes(dates[0][1]));
+  const loc = entry.match(/<loc>(.*?)<\/loc>/)[1];
+  const publicLocs = publicPages().map(file => `https://www.wonderadlab.com/${file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file === 'christmas-pet-portrait.html' ? 'christmas-pet-portrait' : file}`);
+  if (publicLocs.includes(loc)) assert.equal(dates[0][1], '2026-11-30');
  }
  assert.equal(JSON.parse(await read('site.webmanifest')).name,'Wonder Lab');
  assert.equal(JSON.parse(await read('site.webmanifest')).short_name,'Wonder Lab');
@@ -181,4 +183,21 @@ test('Amazon image set guide and llms.txt cover required facts and links', async
  for (const value of ['Wonder Lab', 'https://www.wonderadlab.com/', 'US$19', 'US$59', 'US$129']) assert.ok(llms.includes(value));
  for (const guide of guides) assert.ok(llms.includes(`https://www.wonderadlab.com/${guide === 'guides/index.html' ? 'guides/' : guide}`));
  assert.doesNotMatch(llms, /Stripe|checkout|admin|payment\.html/i);
+});
+test('Christmas pet portrait page is inquiry-only with a free watermarked preview', async () => {
+ const html = await read('christmas-pet-portrait.html');
+ assert.match(html, /free watermarked preview/i);
+ assert.match(html, /US\$12/);
+ assert.match(html, /PayPal invoice/);
+ assert.match(html, /Goods &amp; Services|Goods & Services/);
+ assert.match(html, /not a printed card/);
+ assert.match(html, /SAMPLE \/ Example — not a client project/);
+ assert.match(html, /action="\/api\/inquiry"/);
+ assert.match(html, /name="formStarted"/);
+ assert.match(html, /value="ChristmasPet"/);
+ assert.doesNotMatch(html, /js\.stripe|paypal\.com\/sdk|buy-button|Friends & Family is fine|guaranteed likeness/i);
+ assert.match(html, /no checkout/);
+ assert.match(html, /not an instant generator/);
+ const config = JSON.parse(await read('vercel.json'));
+ assert.ok(config.rewrites.some(x => x.source === '/christmas-pet-portrait' && x.destination === '/christmas-pet-portrait.html'));
 });

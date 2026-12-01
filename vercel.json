@@ -2,6 +2,14 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/christmas-pet-portrait",
+      "destination": "/christmas-pet-portrait.html"
+    },
+    {
+      "source": "/christmas-pet-portrait/",
+      "destination": "/christmas-pet-portrait.html"
+    },
+    {
       "source": "/api/balance",
       "destination": "/api/account-actions?route=balance"
     },
@@ -67,6 +75,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/christmas-pet-portrait.html",
+      "destination": "/christmas-pet-portrait",
+      "statusCode": 308
+    },
     {
       "source": "/services/banner-design.html",
       "destination": "/etsy-listing-images.html",
