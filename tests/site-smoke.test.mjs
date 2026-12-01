@@ -3,7 +3,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 const read = file => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 const apps = ['wordisland','suishuiji','civic-snapshot','framemap','hoursproof','roadkind'];
-const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html','guides/holiday-listing-photos.html','guides/christmas-pet-photo-tips.html','guides/new-year-listing-photos.html','guides/seasonal-listing-brief.html'];
+const guides = ['guides/index.html','guides/amazon-main-image-requirements.html','guides/etsy-listing-photo-size.html','guides/etsy-shop-banner-sizes.html','guides/shopify-product-image-sizes.html','guides/prepare-product-photos.html','guides/white-background-product-photos.html','guides/amazon-infographic-images.html','guides/etsy-thumbnail-crop.html','guides/lifestyle-product-photos.html','guides/amazon-main-image-set.html','guides/holiday-listing-photos.html','guides/christmas-pet-photo-tips.html','guides/christmas-dog-portrait-from-photo.html','guides/christmas-cat-portrait-from-photo.html','guides/memorial-christmas-pet-portrait.html','guides/christmas-card-photo-with-pet.html','guides/pet-and-owner-christmas-portrait.html','guides/new-year-listing-photos.html','guides/seasonal-listing-brief.html'];
 const publicPages = () => [...marketing, 'privacy.html', ...guides];
 const marketing = ['index.html','amazon-listing-images.html','etsy-listing-images.html','shopify-product-images.html','faq.html','christmas-pet-portrait.html'];
 test('Wonder Lab homepage has fixed packages, samples and an accessible inquiry form', async () => {
@@ -134,7 +134,7 @@ test('guides share branding, complete social metadata, schema and accessible nav
  for (const file of guides) {
   const html = await read(file);
   assert.match(html, /<html lang="en"(?: data-theme="[a-z]+")?>/);
-  assert.ok(html.includes(header)); if (file !== 'guides/christmas-pet-photo-tips.html') assert.ok(html.includes(footer)); else assert.match(html, /For pet portraits, the studio sends a PayPal payment link/);
+  assert.ok(html.includes(header)); if (!['guides/christmas-pet-photo-tips.html', 'guides/christmas-dog-portrait-from-photo.html', 'guides/christmas-cat-portrait-from-photo.html', 'guides/memorial-christmas-pet-portrait.html', 'guides/christmas-card-photo-with-pet.html', 'guides/pet-and-owner-christmas-portrait.html'].includes(file)) assert.ok(html.includes(footer)); else assert.match(html, /For pet portraits, the studio sends a PayPal payment link/);
   assert.match(html, /class="skip" href="#main"/);
   assert.match(html, /<main id="main">/);
   assert.match(html, /href="\/wonder-lab.css"/);
@@ -242,4 +242,32 @@ test('new year and brief guides stay useful and linked', async () => {
  assert.doesNotMatch(brief, /Wonder Ad Lab|checkout|guaranteed approval/i);
  assert.ok(index.includes('href="/guides/new-year-listing-photos.html"'));
  assert.ok(index.includes('href="/guides/seasonal-listing-brief.html"'));
+});
+
+test('Christmas pet guides use distinct labelled samples and explain the offer', async () => {
+ const samples = {
+  'guides/christmas-dog-portrait-from-photo.html': '/guide-christmas-dog-sample.webp',
+  'guides/christmas-cat-portrait-from-photo.html': '/guide-christmas-cat-sample.webp',
+  'guides/memorial-christmas-pet-portrait.html': '/guide-memorial-pet-sample.webp',
+  'guides/christmas-card-photo-with-pet.html': '/guide-christmas-card-sample.webp',
+  'guides/pet-and-owner-christmas-portrait.html': '/guide-pet-owner-sample.webp',
+ };
+ const titles = new Set();
+ for (const [file, image] of Object.entries(samples)) {
+  const html = await read(file);
+  const title = html.match(/<title>(.*?)<\/title>/)[1];
+  assert.ok(!titles.has(title), `duplicate title: ${title}`);
+  titles.add(title);
+  assert.match(html, /SAMPLE\s*\/\s*AI-generated example/i);
+  assert.ok(html.includes(`src="${image}" width="864" height="1152"`));
+  for (const [otherFile, otherImage] of Object.entries(samples)) {
+   if (otherFile !== file) assert.ok(!html.includes(otherImage), `${otherImage} used on ${file}`);
+  }
+  assert.ok(html.includes('href="/christmas-pet-portrait"'));
+  assert.ok(html.includes('href="/guides/christmas-pet-photo-tips.html"'));
+  assert.match(html, /US\$9–12/);
+  assert.match(html, /PayPal payment link/);
+  assert.match(html, /not an instant generator|digital (?:JPG|file)/i);
+  assert.doesNotMatch(html, /checkout|Wonder Ad Lab|PayPal invoice|Goods & Services|Friends & Family/i);
+ }
 });
