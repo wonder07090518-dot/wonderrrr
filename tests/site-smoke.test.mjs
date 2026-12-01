@@ -25,8 +25,11 @@ test('Etsy positioning explains the required photo and labels the illustration',
  const url = 'https://help.etsy.com/hc/en-us/articles/44297885802647-How-Do-Etsy-s-Listing-Image-Requirements-Apply-to-My-Listings';
  const hero = 'For Etsy: keep at least one unedited photo of the actual item against a real background in your listing; it does not have to be first. Wonder Lab does not take or edit that required photo. If you send several originals, we can help you mark which one to keep unedited. For additional images, we work from your real product photos. AI may assist background creation, layout exploration and lifestyle scenes, followed by human review, without changing the product’s appearance. We do not guarantee Etsy approval.';
  const pack = 'Etsy packages cover additional listing images only. Leave one unedited photo you took of the actual item against a real background in the listing. That required photo is not part of the pack, and we do not guarantee approval.';
- assert.ok(home.includes(hero));
- assert.ok(home.includes(`href="${url}">Please check Etsy’s current listing image requirements.</a>`));
+ assert.ok(home.includes('<a href="/etsy-listing-images.html#etsy-photo-note">Selling on Etsy? Read the listing-photo note ↗</a>'));
+ assert.ok(!home.includes(hero), 'the full Etsy note lives on the Etsy page, not the homepage hero');
+ const note = etsy.match(/id="etsy-photo-note".*?<\/div>/s)[0];
+ assert.ok(note.includes(hero));
+ assert.ok(note.includes(`href="${url}">Please check Etsy’s current listing image requirements.</a>`));
  assert.ok(home.match(/id="packages".*?<\/section>/s)[0].includes(pack));
  assert.ok(etsy.match(/FIXED VALIDATION PRICES.*?<\/section>/s)[0].includes(pack));
  assert.ok(etsy.includes(url));

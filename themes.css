@@ -1,10 +1,29 @@
-/* Seasonal colour tokens. Layout and type never change between themes — only these variables.
+/* Seasonal themes. Layout and type stay the same; each theme changes colour tokens and, where it has them, a few
+   seasonal cues (banner, background grain, homepage hero) that are hidden by default in /wonder-lab.css.
    The active id is written onto <html data-theme="…"> by `node scripts/apply-theme.mjs` (reads /theme.json).
    "default" uses the :root tokens in /wonder-lab.css unchanged. */
 
-/* Christmas — warmer paper, deep forest accent, muted gold mark, a little warm light at the top. */
-[data-theme="christmas"]{--paper:#f2ece1;--paper-glow:#f3dfb866;--surface:#f8f4eb;--surface-2:#ece4d5;--ink:#22241f;--text:#2a2a25;--muted:#66665a;--faint:#8b8676;--line:#ddd3c1;--line-strong:#c6b99f;--accent:#2f4a3b;--accent-hover:#233a2e;--accent-ink:#f7f2e6;--accent-soft:#e1e4d8;--mark:#a58546;--featured-bg:#f5f1e6;--selection:#e6dcc2}
-[data-theme="christmas"] .featured{box-shadow:inset 0 3px 0 var(--mark)}
+/* Christmas — paper studio, forest green for actions, deep burgundy for accents, 1px gold hairlines. */
+[data-theme="christmas"]{--paper:#f2ece1;--paper-glow:#f3dfb866;--surface:#f8f4eb;--surface-2:#ece4d5;--ink:#22241f;--text:#2a2a25;--muted:#66665a;--faint:#8b8676;--line:#ddd3c1;--line-strong:#c6b99f;--accent:#2f4a3b;--accent-hover:#233a2e;--accent-ink:#f7f2e6;--accent-soft:#e1e4d8;--berry:#6c2231;--berry-ink:#f6ecdc;--gold:#b49a5e;--mark:#a58546;--featured-bg:#f6f0e6;--selection:#ead7d2}
+/* Faint paper grain over the warm glow: low-contrast noise, no motifs. */
+[data-theme="christmas"] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .2 .2 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(1100px 520px at 88% -120px,var(--paper-glow),transparent 70%) no-repeat,var(--paper)}
+[data-theme="christmas"] .site-header{border-bottom:0}
+[data-theme="christmas"] .season-banner{display:block;background:var(--berry);color:var(--berry-ink);border-block:1px solid var(--gold)}
+[data-theme="christmas"] .season-banner p{max-width:none;margin-block:0;padding:10px 0 11px;text-align:center;font:italic 400 16px/1.45 var(--serif);letter-spacing:.005em}
+[data-theme="christmas"] .season-banner a{color:inherit;text-decoration-color:var(--gold)}
+[data-theme="christmas"] .season-banner a:hover{text-decoration-color:currentColor}
+[data-theme="christmas"] .hero-img[data-theme-hero="default"]{display:none}
+[data-theme="christmas"] .hero-img[data-theme-hero="christmas"]{display:block}
+[data-theme="christmas"] .eyebrow,[data-theme="christmas"] .etsy-comparison-panel .eyebrow,[data-theme="christmas"] .steps article>span,[data-theme="christmas"] .art-label{color:var(--berry)}
+[data-theme="christmas"] main :is(p,li,td) a:not(.button){color:var(--berry);text-decoration-color:color-mix(in srgb,var(--berry) 40%,transparent)}
+[data-theme="christmas"] main :is(p,li,td) a:not(.button):hover{text-decoration-color:currentColor}
+[data-theme="christmas"] :is(.hero-art,.art-label){border-color:var(--gold)}
+[data-theme="christmas"] .nav-cta{border-color:var(--gold)}
+[data-theme="christmas"] .etsy-comparison-panel{border-top-color:var(--gold)}
+[data-theme="christmas"] .policy-note{border-left-color:var(--berry)}
+[data-theme="christmas"] .featured{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--berry)}
+[data-theme="christmas"] .featured .eyebrow{color:var(--berry)}
+[data-theme="christmas"] footer{border-top-color:var(--gold)}
 
 /* Stubs: slight variations of default, ready to be refined before each season. */
 [data-theme="newyear"]{--paper:#f2f1ee;--surface:#f9f9f7;--line:#dad8d2;--accent:#2d3440;--accent-hover:#20262f;--mark:#9c8a5e;--featured-bg:#f6f5f2}
