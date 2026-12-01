@@ -1,0 +1,5 @@
+{
+  "_usage": "Set theme to one id below, then run: node scripts/apply-theme.mjs  (calendar: /workspace/wonderlab/holiday-calendar.md)",
+  "_allowed": ["default", "christmas", "newyear", "cny", "valentine", "easter", "mothersday", "independenceday", "halloween", "blackfriday"],
+  "theme": "christmas"
+}

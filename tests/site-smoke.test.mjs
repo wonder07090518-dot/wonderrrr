@@ -13,7 +13,7 @@ test('Wonder Lab homepage has fixed packages, samples and an accessible inquiry 
  assert.doesNotMatch(html, /Wonder Ad Lab|Wonderland/);
  for (const price of ['US$19','US$59','US$129']) assert.ok(html.includes(price));
  assert.match(html, /SAMPLE \/ Example — not a client project/);
- assert.match(html, /cropped, muted study/);
+ assert.match(html, /everyday snapshot of the same object or scene, made for this notebook, not a customer’s original photo/);
  assert.match(html, /<form[^>]*action="\/api\/inquiry"[^>]*method="post"/);
  for (const field of ['email','name','platform','package','product','notes','photoLink','website','acknowledged','formStarted','holidayScenes']) assert.ok(html.includes(`name="${field}"`));
  assert.match(html, /<noscript>/);
@@ -130,7 +130,7 @@ test('guides share branding, complete social metadata, schema and accessible nav
  for (const file of publicPages()) assert.match(await read(file), /<nav[^>]*>.*?<a href="\/guides\/">Guides<\/a>.*?<\/nav>/s);
  for (const file of guides) {
   const html = await read(file);
-  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<html lang="en"(?: data-theme="[a-z]+")?>/);
   assert.ok(html.includes(header)); assert.ok(html.includes(footer));
   assert.match(html, /class="skip" href="#main"/);
   assert.match(html, /<main id="main">/);

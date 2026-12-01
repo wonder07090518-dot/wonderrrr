@@ -1,0 +1,17 @@
+/* Seasonal colour tokens. Layout and type never change between themes — only these variables.
+   The active id is written onto <html data-theme="…"> by `node scripts/apply-theme.mjs` (reads /theme.json).
+   "default" uses the :root tokens in /wonder-lab.css unchanged. */
+
+/* Christmas — warmer paper, deep forest accent, muted gold mark, a little warm light at the top. */
+[data-theme="christmas"]{--paper:#f2ece1;--paper-glow:#f3dfb866;--surface:#f8f4eb;--surface-2:#ece4d5;--ink:#22241f;--text:#2a2a25;--muted:#66665a;--faint:#8b8676;--line:#ddd3c1;--line-strong:#c6b99f;--accent:#2f4a3b;--accent-hover:#233a2e;--accent-ink:#f7f2e6;--accent-soft:#e1e4d8;--mark:#a58546;--featured-bg:#f5f1e6;--selection:#e6dcc2}
+[data-theme="christmas"] .featured{box-shadow:inset 0 3px 0 var(--mark)}
+
+/* Stubs: slight variations of default, ready to be refined before each season. */
+[data-theme="newyear"]{--paper:#f2f1ee;--surface:#f9f9f7;--line:#dad8d2;--accent:#2d3440;--accent-hover:#20262f;--mark:#9c8a5e;--featured-bg:#f6f5f2}
+[data-theme="valentine"]{--paper:#f5efec;--surface:#fbf7f5;--line:#e2d6d1;--line-strong:#ccbab3;--accent:#7a3a3f;--accent-hover:#642e33;--mark:#b07a76;--featured-bg:#f8f2ef;--selection:#ecd9d6}
+[data-theme="cny"]{--paper:#f5efe6;--surface:#fbf6ee;--line:#e2d5c3;--line-strong:#cdb99d;--accent:#8a2f25;--accent-hover:#72261e;--mark:#b38a3e;--featured-bg:#f8f1e6;--selection:#efdcc6}
+[data-theme="easter"]{--paper:#f3f2ea;--surface:#faf9f3;--line:#dbd9cb;--accent:#4f5d47;--accent-hover:#404c3a;--mark:#a69a6a;--featured-bg:#f6f5ee}
+[data-theme="mothersday"]{--paper:#f5f0ec;--surface:#fbf8f5;--line:#e1d7d0;--accent:#6b4a52;--accent-hover:#583c43;--mark:#b0898a;--featured-bg:#f8f3ef}
+[data-theme="independenceday"]{--paper:#f2f1ec;--surface:#f9f8f4;--line:#d9d7cf;--accent:#2c3d57;--accent-hover:#213045;--mark:#9a4a43;--featured-bg:#f5f4ef}
+[data-theme="halloween"]{--paper:#f1ece4;--surface:#f8f4ed;--line:#ddd2c2;--line-strong:#c5b49c;--accent:#4a3a2c;--accent-hover:#3a2d22;--mark:#b06a32;--featured-bg:#f4efe6}
+[data-theme="blackfriday"]{--paper:#efeeeb;--surface:#f7f7f5;--line:#d6d4cf;--line-strong:#bdbab3;--accent:#1f1f1e;--accent-hover:#000;--mark:#7d7a73;--featured-bg:#f4f3f0}
