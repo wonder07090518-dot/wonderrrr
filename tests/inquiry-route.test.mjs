@@ -63,6 +63,12 @@ test('inquiry sends Chinese studio notice and English confirmation with payment 
   let calls=0;globalThis.fetch=async()=>({ok:++calls===1});const partial=await call(valid);assert.equal(partial.code,200);assert.equal(partial.data.confirmationSent,false);
   sent.length=0;globalThis.fetch=async (url,options)=>{sent.push(JSON.parse(options.body));return {ok:true};};
   const pet=await call({...valid, platform:'Other', package:'ChristmasPet', product:'Maple, golden retriever', holidayScenes:''});
-  assert.equal(pet.code,200);assert.match(sent[0].text,/ChristmasPet US\$9–12/);assert.match(sent[1].text,/ChristmasPet — US\$9–12/); assert.match(sent[1].text,/PayPal payment link/); assert.match(sent[1].text,/No payment is due now/); assert.match(sent[1].text,/unmarked file starts only after payment is confirmed/);
+  assert.equal(pet.code,200);assert.match(sent[0].text,/ChristmasPet US\$9/);assert.doesNotMatch(sent[0].text,/US\$9–12|US\$9-12/);assert.match(sent[0].text,/这是询价，不是付款/);assert.match(sent[1].text,/ChristmasPet — US\$9/); assert.match(sent[1].text,/PayPal payment link/); assert.match(sent[1].text,/No payment is due now/); assert.match(sent[1].text,/unmarked files starts only after payment is confirmed/);
+  assert.match(sent[1].text,/24 hours/);
+  assert.match(sent[1].text,/America\/Toronto/);
+  assert.doesNotMatch(sent[1].text,/US\$9–12|US\$9-12|usually about 48 hours/);
+  sent.length=0;
+  const set=await call({...valid, platform:'Other', package:'ChristmasSet', product:'Maple, golden retriever', holidayScenes:''});
+  assert.equal(set.code,200); assert.match(sent[0].text,/ChristmasSet US\$15/); assert.match(sent[0].text,/这是询价，不是付款/); assert.match(sent[1].text,/ChristmasSet — US\$15/); assert.match(sent[1].text,/24 hours/); assert.match(sent[1].text,/PayPal payment link/); assert.match(sent[1].text,/America\/Toronto/);
  } finally {globalThis.fetch=original;if(key===undefined)delete process.env.RESEND_API_KEY;else process.env.RESEND_API_KEY=key;if(from===undefined)delete process.env.MAIL_FROM;else process.env.MAIL_FROM=from;}
 });

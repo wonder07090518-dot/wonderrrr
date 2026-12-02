@@ -68,10 +68,10 @@ test('public pages have distinct metadata, structured data and sitemap entries',
  for (const entry of entries) {
   const dates = [...entry.matchAll(/<lastmod>(.*?)<\/lastmod>/g)];
   assert.equal(dates.length, 1);
-  assert.ok(['2026-11-16','2026-11-17','2026-11-18','2026-11-23','2026-11-30','2026-12-01'].includes(dates[0][1]));
+  assert.ok(['2026-11-16','2026-11-17','2026-11-18','2026-11-23','2026-11-30','2026-12-01','2026-12-02'].includes(dates[0][1]));
   const loc = entry.match(/<loc>(.*?)<\/loc>/)[1];
   const publicLocs = publicPages().map(file => `https://www.wonderadlab.com/${file === 'index.html' ? '' : file === 'guides/index.html' ? 'guides/' : file === 'christmas-pet-portrait.html' ? 'christmas-pet-portrait' : file}`);
-  if (publicLocs.includes(loc)) assert.ok(['2026-11-30','2026-12-01'].includes(dates[0][1]));
+  if (publicLocs.includes(loc)) assert.ok(['2026-11-30','2026-12-01','2026-12-02'].includes(dates[0][1]));
  }
  assert.equal(JSON.parse(await read('site.webmanifest')).name,'Wonder Lab');
  assert.equal(JSON.parse(await read('site.webmanifest')).short_name,'Wonder Lab');
@@ -129,12 +129,15 @@ test('serverless API routes stay within the Vercel Hobby deployment limit', asyn
 test('guides share branding, complete social metadata, schema and accessible navigation', async () => {
  const faq = await read('faq.html');
  const header = faq.match(/<header.*?<\/header>/s)[0];
- const footer = faq.match(/<footer.*?<\/footer>/s)[0];
+ const footer = (await read('guides/amazon-main-image-requirements.html')).match(/<footer.*?<\/footer>/s)[0];
  for (const file of publicPages()) assert.match(await read(file), /<nav[^>]*>.*?<a href="\/guides\/">Guides<\/a>.*?<\/nav>/s);
  for (const file of guides) {
   const html = await read(file);
   assert.match(html, /<html lang="en"(?: data-theme="[a-z]+")?>/);
-  assert.ok(html.includes(header)); if (!['guides/christmas-pet-photo-tips.html', 'guides/christmas-dog-portrait-from-photo.html', 'guides/christmas-cat-portrait-from-photo.html', 'guides/memorial-christmas-pet-portrait.html', 'guides/christmas-card-photo-with-pet.html', 'guides/pet-and-owner-christmas-portrait.html'].includes(file)) assert.ok(html.includes(footer)); else assert.match(html, /For pet portraits, the studio sends a PayPal payment link/);
+  assert.ok(html.includes(header)); const petGuides = ['guides/christmas-pet-photo-tips.html', 'guides/christmas-dog-portrait-from-photo.html', 'guides/christmas-cat-portrait-from-photo.html', 'guides/memorial-christmas-pet-portrait.html', 'guides/christmas-card-photo-with-pet.html', 'guides/pet-and-owner-christmas-portrait.html'];
+  if (file === 'guides/index.html') assert.match(html, /pet portrait payment is through a PayPal payment link/);
+  else if (!petGuides.includes(file)) assert.ok(html.includes(footer));
+  else assert.match(html, /For pet portraits, the studio sends a PayPal payment link/);
   assert.match(html, /class="skip" href="#main"/);
   assert.match(html, /<main id="main">/);
   assert.match(html, /href="\/wonder-lab.css"/);
@@ -190,7 +193,8 @@ test('Amazon image set guide and llms.txt cover required facts and links', async
 test('Christmas pet portrait page is inquiry-only with a free watermarked preview', async () => {
  const html = await read('christmas-pet-portrait.html');
  assert.match(html, /free watermarked preview/i);
- assert.match(html, /US\$9–12/);
+ assert.match(html, /US\$9/); assert.match(html, /US\$15/);
+ assert.doesNotMatch(html, /US\$9–12|US\$9-12|usually about 48 hours/i);
  assert.match(html, /PayPal payment link/);
  assert.doesNotMatch(html, /PayPal invoice|Goods &amp; Services|Goods & Services|Friends &amp; Family|Friends & Family/i);
  assert.match(html, /not a printed card/);
@@ -198,6 +202,11 @@ test('Christmas pet portrait page is inquiry-only with a free watermarked previe
  assert.match(html, /action="\/api\/inquiry"/);
  assert.match(html, /name="formStarted"/);
  assert.match(html, /value="ChristmasPet"/);
+ assert.match(html, /value="ChristmasSet"/);
+ assert.match(html, /<title>Christmas Pet Portrait/);
+ assert.match(html, /<h1>Christmas Pet Portrait/);
+ assert.doesNotMatch(html.match(/<title>.*?<\/title>/)[0] + html.match(/<h1>.*?<\/h1>/)[0], /AI pet portrait/i);
+ for (const pattern of [/US\$5/, /24 hours/, /22 December 2026/, /23 December 2026/, /America\/Toronto/, /selects and retouches/i, /digital files/i, /no physical shipping/i]) assert.match(html, pattern);
  assert.doesNotMatch(html, /js\.stripe|paypal\.com\/sdk|buy-button|Friends & Family is fine|guaranteed likeness/i);
  assert.match(html, /no checkout/);
  assert.match(html, /not an instant generator/);
@@ -215,7 +224,8 @@ test('new holiday guides stay useful, honest and linked', async () => {
  assert.match(holiday, /required unedited/);
  assert.doesNotMatch(holiday, /guaranteed approval|guaranteed sales|Wonder Ad Lab/i);
  assert.match(pet, /free, watermarked preview|free watermarked preview/i);
- assert.match(pet, /US\$9–12/);
+ assert.match(pet, /US\$9/); assert.match(pet, /US\$15/);
+ assert.doesNotMatch(pet, /US\$9–12|US\$9-12|usually about 48 hours/i);
  assert.match(pet, /PayPal payment link/);
  assert.match(pet, /not an instant generator/);
  assert.match(pet, /SAMPLE/);
@@ -265,7 +275,9 @@ test('Christmas pet guides use distinct labelled samples and explain the offer',
   }
   assert.ok(html.includes('href="/christmas-pet-portrait"'));
   assert.ok(html.includes('href="/guides/christmas-pet-photo-tips.html"'));
-  assert.match(html, /US\$9–12/);
+  assert.match(html, /US\$9/); assert.match(html, /US\$15/);
+  assert.doesNotMatch(html, /US\$9–12|US\$9-12|usually about 48 hours/i);
+  for (const pattern of [/US\$5/, /24 hours/, /22 December 2026/, /23 December 2026/, /America\/Toronto/, /selects and retouches/i, /free watermarked preview/i, /no physical shipping/i]) assert.match(html, pattern);
   assert.match(html, /PayPal payment link/);
   assert.match(html, /not an instant generator|digital (?:JPG|file)/i);
   assert.doesNotMatch(html, /checkout|Wonder Ad Lab|PayPal invoice|Goods & Services|Friends & Family/i);
