@@ -72,6 +72,10 @@
     {
       "source": "/api/inquiry",
       "destination": "/api/account-actions?route=inquiry"
+    },
+    {
+      "source": "/api/roadkind-reports",
+      "destination": "/api/account-actions?route=roadkind-reports"
     }
   ],
   "redirects": [

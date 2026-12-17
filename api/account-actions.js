@@ -14,6 +14,7 @@ import newsCommentsHandler from './_news-comments-route.js';
 import supportHandler from './_support-route.js';
 import wechatSupportHandler from './_wechat-support-route.js';
 import agentOpsHandler from './_agent-ops-route.js';
+import roadkindReportsHandler from './_roadkind-reports-route.js';
 
 export default async function handler(req, res) {
   const route = String(req.query?.route || new URL(req.url || '/', 'https://wonderadlab.com').searchParams.get('route') || '');
@@ -33,5 +34,6 @@ export default async function handler(req, res) {
   if (route === 'support') return supportHandler(req, res);
   if (route === 'wechat-support') return wechatSupportHandler(req, res);
   if (route === 'agent-ops') return agentOpsHandler(req, res);
+  if (route === 'roadkind-reports') return roadkindReportsHandler(req, res);
   return res.status(404).json({ error: 'Unknown account action' });
 }
