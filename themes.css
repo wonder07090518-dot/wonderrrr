@@ -9,7 +9,8 @@
 [data-theme="christmas"] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .2 .2 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(1100px 520px at 88% -120px,var(--paper-glow),transparent 70%) no-repeat,var(--paper)}
 [data-theme="christmas"] .site-header{border-bottom:0}
 [data-theme="christmas"] .season-banner{display:block;background:var(--berry);color:var(--berry-ink);border-block:1px solid var(--gold)}
-[data-theme="christmas"] .season-banner p{max-width:none;margin-block:0;padding:10px 0 11px;text-align:center;font:italic 400 16px/1.45 var(--serif);letter-spacing:.005em}
+[data-theme="christmas"] .season-banner p{max-width:none;margin-block:0;padding:10px 0 11px;text-align:center;font:400 15px/1.5 var(--serif);letter-spacing:.02em}
+[data-theme="christmas"] .season-banner [lang="en"]{font-style:italic;letter-spacing:.005em}
 [data-theme="christmas"] .season-banner a{color:inherit;text-decoration-color:var(--gold)}
 [data-theme="christmas"] .season-banner a:hover{text-decoration-color:currentColor}
 [data-theme="christmas"] .hero-img[data-theme-hero="default"]{display:none}

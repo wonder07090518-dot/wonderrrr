@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import handler, { isJunkProduct } from '../api/_inquiry-route.js';
 let counter = 0;
@@ -44,7 +45,7 @@ test('inquiry fails closed without mail configuration', async () => {
  try { delete process.env.RESEND_API_KEY;delete process.env.MAIL_FROM;assert.equal((await call(valid)).code,503); }
  finally { if(key!==undefined)process.env.RESEND_API_KEY=key;if(from!==undefined)process.env.MAIL_FROM=from; }
 });
-test('inquiry sends Chinese studio notice and English confirmation with payment boundaries', async () => {
+test('inquiry sends Chinese studio notice and English confirmation without payment-method wording', async () => {
  const original=globalThis.fetch,key=process.env.RESEND_API_KEY,from=process.env.MAIL_FROM;const sent=[];
  process.env.RESEND_API_KEY='mock-key';process.env.MAIL_FROM='Wonder Lab <studio@example.com>';
  globalThis.fetch=async (url,options)=>{assert.equal(url,'https://api.resend.com/emails');sent.push(JSON.parse(options.body));return {ok:true};};
@@ -53,22 +54,47 @@ test('inquiry sends Chinese studio notice and English confirmation with payment 
   const res=await call({...valid, holidayScenes: 'yes'},opts);assert.equal(res.code,200);assert.match(res.data.id,/^WL-\d{8}-[A-F0-9]{4}$/);assert.equal(sent.length,2);
   assert.deepEqual(sent[0].to,['wonder07090518@gmail.com']);assert.equal(sent[0].reply_to,valid.email);
   for(const value of Object.entries(valid).filter(([key,value])=>value && !['acknowledged','website','formStarted'].includes(key)).map(([,value])=>value)) assert.ok(sent[0].text.includes(value));
-  assert.match(sent[0].text,/节日场景：是/);assert.match(sent[0].text,/这是询价，不是付款/);assert.match(sent[0].text,/确认到账后才开工/);
+  assert.match(sent[0].text,/节日场景：是/);assert.match(sent[0].text,/这是询价，不是付款/);assert.match(sent[0].text,/请通过邮件回复客户，确认需求和时间/);
   assert.deepEqual(sent[1].to,[valid.email]);assert.match(sent[1].text,/Standard — US\$59/);assert.match(sent[1].text,/Holiday or seasonal scenes: requested/);
-  for(const mail of sent){assert.match(mail.text,/PayPal invoice/);assert.match(mail.text,/Goods & Services/);assert.ok(mail.text.includes(res.data.id));assert.doesNotMatch(mail.text,/Stripe|支付宝|微信|会员/);}
-  assert.match(sent[1].text,/Work starts only after payment is confirmed/);assert.match(sent[1].text,/Friends & Family/);assert.doesNotMatch(sent[1].text,/[\u3400-\u9fff]/);
+  for(const mail of sent){assert.doesNotMatch(mail.text,/PayPal|invoice|Goods & Services|Friends & Family|付款链接|发票/);assert.ok(mail.text.includes(res.data.id));assert.doesNotMatch(mail.text,/Stripe|支付宝|微信|会员/);}
+  assert.match(sent[1].text,/We will reply by email to confirm the details and timing/);assert.match(sent[1].text,/No payment is due now/);assert.doesNotMatch(sent[1].text,/[\u3400-\u9fff]/);
   assert.equal((await call(valid,opts)).code,429);assert.equal(sent.length,2);
   globalThis.fetch=async()=>({ok:false});assert.equal((await call(valid)).code,502);
   assert.equal((await call(valid,{headers:{'x-forwarded-for':'successful-seller'}})).code,429);
   let calls=0;globalThis.fetch=async()=>({ok:++calls===1});const partial=await call(valid);assert.equal(partial.code,200);assert.equal(partial.data.confirmationSent,false);
   sent.length=0;globalThis.fetch=async (url,options)=>{sent.push(JSON.parse(options.body));return {ok:true};};
   const pet=await call({...valid, platform:'Other', package:'ChristmasPet', product:'Maple, golden retriever', holidayScenes:''});
-  assert.equal(pet.code,200);assert.match(sent[0].text,/ChristmasPet US\$9/);assert.doesNotMatch(sent[0].text,/US\$9–12|US\$9-12/);assert.match(sent[0].text,/这是询价，不是付款/);assert.match(sent[1].text,/ChristmasPet — US\$9/); assert.match(sent[1].text,/PayPal payment link/); assert.match(sent[1].text,/No payment is due now/); assert.match(sent[1].text,/unmarked files starts only after payment is confirmed/);
-  assert.match(sent[1].text,/24 hours/);
-  assert.match(sent[1].text,/America\/Toronto/);
-  assert.doesNotMatch(sent[1].text,/US\$9–12|US\$9-12|usually about 48 hours/);
+  // Legacy pet-portrait values from forms still open in old tabs keep working, without payment-method wording.
+  assert.equal(pet.code,200);assert.match(sent[0].text,/ChristmasPet US\$9/);assert.match(sent[0].text,/这是询价，不是付款/);assert.match(sent[1].text,/ChristmasPet — US\$9/); assert.match(sent[1].text,/No payment is due now/);
+  for(const mail of sent) assert.doesNotMatch(mail.text,/PayPal|payment link|America\/Toronto|24 hours/);
   sent.length=0;
   const set=await call({...valid, platform:'Other', package:'ChristmasSet', product:'Maple, golden retriever', holidayScenes:''});
-  assert.equal(set.code,200); assert.match(sent[0].text,/ChristmasSet US\$15/); assert.match(sent[0].text,/这是询价，不是付款/); assert.match(sent[1].text,/ChristmasSet — US\$15/); assert.match(sent[1].text,/24 hours/); assert.match(sent[1].text,/PayPal payment link/); assert.match(sent[1].text,/America\/Toronto/);
+  assert.equal(set.code,200); assert.match(sent[0].text,/ChristmasSet US\$15/); assert.match(sent[0].text,/这是询价，不是付款/); assert.match(sent[1].text,/ChristmasSet — US\$15/); for(const mail of sent) assert.doesNotMatch(mail.text,/PayPal/);
+  sent.length=0;
+  const portrait=await call({...valid, platform:'Other', package:'Portrait', product:'一家三口的圣诞全家福', holidayScenes:'yes'});
+  assert.equal(portrait.code,200);
+  assert.match(sent[0].text,/想做什么：画像与头像（Portrait）/);assert.match(sent[0].text,/简单描述：一家三口的圣诞全家福/);assert.doesNotMatch(sent[0].text,/平台：|套餐：|US\$/);
+  assert.match(sent[1].subject,/Wonder Lab 已收到询价 \/ Inquiry received — WL-/);
+  assert.match(sent[1].text,/想做什么：画像与头像/);assert.match(sent[1].text,/Request: Portraits & avatars/);assert.match(sent[1].text,/这是询价，不是付款。我们会通过邮件回复你，确认需求和时间。/);assert.match(sent[1].text,/We will reply by email to confirm the details and timing/);
+  for(const mail of sent) assert.doesNotMatch(mail.text,/PayPal|invoice|US\$|发票/);
+ } finally {globalThis.fetch=original;if(key===undefined)delete process.env.RESEND_API_KEY;else process.env.RESEND_API_KEY=key;if(from===undefined)delete process.env.MAIL_FROM;else process.env.MAIL_FROM=from;}
+});
+test('every request type offered by the homepage and holiday portrait forms is accepted', async () => {
+ const original=globalThis.fetch,key=process.env.RESEND_API_KEY,from=process.env.MAIL_FROM;
+ process.env.RESEND_API_KEY='mock-key';process.env.MAIL_FROM='Wonder Lab <studio@example.com>';
+ globalThis.fetch=async()=>({ok:true});
+ try {
+  for (const page of ['index.html','christmas-pet-portrait.html']) {
+   const html = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
+   const form = html.match(/<form id="inquiry-form" action="\/api\/inquiry" method="post"[^>]*>(.*?)<\/form>/s)[1];
+   const platform = form.match(/<input type="hidden" name="platform" value="([^"]+)">/)[1];
+   const options = [...form.match(/<select name="package">(.*?)<\/select>/s)[1].matchAll(/value="([^"]+)"/g)].map(m => m[1]);
+   assert.ok(options.length >= 3);
+   for (const pkg of options) {
+    const body = { email:'guest@example.com', name:'', platform, package:pkg, product:'一家三口和金毛的圣诞画像', notes:'', photoLink:'', website:'', acknowledged:'yes', holidayScenes: form.includes('name="holidayScenes"') ? 'yes' : '' };
+    assert.equal((await call(body)).code, 200, `${page}: ${pkg}`);
+   }
+  }
+  assert.equal((await call({...valid, package:'Portrait', platform:'Other', product:'Test'})).code, 400);
  } finally {globalThis.fetch=original;if(key===undefined)delete process.env.RESEND_API_KEY;else process.env.RESEND_API_KEY=key;if(from===undefined)delete process.env.MAIL_FROM;else process.env.MAIL_FROM=from;}
 });

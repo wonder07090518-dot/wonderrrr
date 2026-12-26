@@ -1,0 +1,259 @@
+/* Christmas & New Year holiday look for the homepage and the holiday portrait page (body.holiday).
+   Loaded after /wonder-lab.css and /themes.css on those two pages only, so other pages are unchanged.
+   Chinese leads, English follows in .en spans. Palette: deep red, pine green, warm gold, cream. */
+[hidden]{display:none!important}
+.holiday{--h-red:#7a1e2b;--h-red-deep:#58141f;--h-green:#1f3d30;--h-green-deep:#132a20;--h-gold:#c4a062;--h-gold-soft:#e6cf9c;--h-cream:#faf5ec;--h-cream-2:#f3ead9;--h-card:#fffaf2;--h-ink:#2b211c;--h-muted:#6e6157;--h-line:#e6d9c3;
+  --zh-serif:"Newsreader","Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","Microsoft YaHei",serif;
+  --zh-sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;
+  font-family:var(--zh-sans);color:var(--h-ink);overflow-x:hidden}
+html body.holiday{background:radial-gradient(1000px 520px at 90% -160px,#f0d9a866,transparent 70%) no-repeat,var(--h-cream)}
+.holiday ::selection{background:#ecd3c9}
+.holiday main :is(h1,h2,h3,summary){font-family:var(--zh-serif)}
+.holiday .en{font-family:var(--sans)}
+.holiday :is(h1,h2,h3) .en{display:block;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.holiday p.en{font-size:14.5px;color:var(--h-muted)}
+.holiday main :is(p,li,td) a:not(.button){color:var(--h-red)}
+
+/* Header */
+.holiday .site-header{border-bottom:0;padding-block:24px}
+.holiday nav{gap:24px}
+.holiday nav a{display:inline-flex;flex-direction:column;align-items:center;font-size:15px;line-height:1.25;color:var(--h-ink)}
+.holiday nav a .en{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--h-muted);margin-top:2px}
+.holiday nav a:hover{color:var(--h-red)}
+.holiday .nav-cta{padding:7px 18px;border-color:var(--h-gold);background:var(--h-card)}
+.holiday .nav-cta:hover{background:#fff;border-color:var(--h-red)}
+
+/* Buttons */
+.holiday .button{gap:8px;min-height:50px;padding:12px 24px;font-size:15.5px}
+.holiday .button .en{font-size:12.5px;font-weight:400;opacity:.78}
+.holiday .button.primary{background:var(--h-red);border-color:var(--h-red);color:#fbf3e6}
+.holiday .button.primary:hover{background:var(--h-red-deep);border-color:var(--h-red-deep)}
+.wa-icon{width:18px;height:18px;flex:0 0 18px}
+
+/* Kicker: short gold rule, Chinese label, small English */
+.hol-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 18px;font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--h-red)}
+.hol-kicker::before{content:"";flex:0 0 24px;height:1px;background:var(--h-gold)}
+.hol-kicker .en{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--h-muted);font-weight:400}
+
+/* Hero card */
+.hol-hero{padding-block:8px 0}
+.hol-hero-card{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:84px 64px 56px;color:#f6eee0;
+  background:radial-gradient(760px 420px at 88% -40px,#c4a0623a,transparent 62%),radial-gradient(620px 460px at -60px 110%,#7a1e2b8c,transparent 66%),linear-gradient(160deg,#234433 0%,#1a3528 52%,#132a20 100%);
+  box-shadow:0 46px 80px -56px #10201899}
+.hol-hero-card::before{content:"";position:absolute;inset:12px;border:1px solid #e6cf9c5c;border-radius:20px;pointer-events:none}
+/* A light, sparse snowfall: three offset dot grids at different sizes. */
+.hol-hero-card::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(circle,#fff9 0 1.3px,transparent 1.8px),radial-gradient(circle,#fff6 0 1px,transparent 1.5px),radial-gradient(circle,#ffffff4d 0 1.6px,transparent 2.1px);
+  background-size:150px 130px,95px 110px,230px 210px;background-position:20px 40px,70px 15px,130px 90px}
+.garland{position:absolute;top:12px;left:12px;width:calc(100% - 24px);height:clamp(46px,5vw,66px);pointer-events:none}
+.garland .wire{fill:none;stroke:#c9ab6c;stroke-width:1.3;opacity:.75}
+.garland .g{color:#f2cf7d}.garland .r{color:#e2525f}.garland .c{color:#fff2d2}.garland .e{color:#86c49a}
+.garland .b:nth-of-type(3n){animation:wl-twinkle 3.2s ease-in-out infinite}
+.garland .b:nth-of-type(3n+1){animation:wl-twinkle 4.1s ease-in-out 1.2s infinite}
+@keyframes wl-twinkle{0%,100%{opacity:1}50%{opacity:.42}}
+
+.hol-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"top art" "body art";column-gap:60px;align-items:center}
+.hol-hero-top{grid-area:top;align-self:end}
+.hol-hero-body{grid-area:body;align-self:start}
+.hol-hero-art{grid-area:art}
+.hol-hero .hol-kicker{color:var(--h-gold-soft)}
+.hol-hero .hol-kicker .en{color:#e6cf9cb3}
+.hol-hero h1{margin:0 0 16px;font-size:clamp(36px,3.9vw,56px);font-weight:600;line-height:1.2;letter-spacing:.03em;color:#fdf6e8}
+.hol-hero h1 .en{margin-top:16px;font-size:clamp(19px,1.7vw,23px);line-height:1.4;color:var(--h-gold-soft)}
+.hol-lead{margin:26px 0 8px;font-size:17.5px;line-height:1.9;color:#f6eee0e6}
+.hol-hero p.en{color:#f6eee0a6;font-size:14px;line-height:1.7}
+.hol-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:30px 0 26px}
+.hol-hero .button.primary{background:linear-gradient(180deg,#e7c98c,#c9a262);border-color:#dcbb7a;color:#2a1c0e}
+.hol-hero .button.primary:hover{background:linear-gradient(180deg,#efd49c,#d2ab6b);border-color:#efd49c}
+.hol-hero .button:not(.primary){color:#f6eee0;border-color:#e6cf9c8c}
+.hol-hero .button:not(.primary):hover{background:#ffffff14;border-color:var(--h-gold-soft)}
+.hol-link{color:#f6eee0;font-size:14.5px;text-decoration-color:#e6cf9c80}
+.hol-link .en{font-size:12.5px;opacity:.75}
+.hol-points{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:18px 0 0;list-style:none;border-top:1px solid #e6cf9c33;font-size:13.5px;color:#f6eee0c7}
+.hol-points li::before{content:"✦";margin-right:7px;color:var(--h-gold)}
+.hol-points .en{font-size:11.5px;opacity:.75;margin-left:4px}
+
+.hol-hero-art{margin:0;min-width:0}
+.hol-stage{position:relative;padding:0 0 40px 34px}
+.hol-photo{position:relative;border-radius:16px;overflow:hidden;outline:1px solid #e6cf9c99;outline-offset:6px;box-shadow:0 34px 60px -34px #000c}
+.hol-photo img{display:block;width:100%;height:auto;aspect-ratio:1400/933;object-fit:cover}
+.hol-tag{position:absolute;top:12px;right:12px;padding:4px 11px;border-radius:999px;border:1px solid #e6cf9c80;background:#132a20c7;color:#f3e6c8;font-size:11.5px;letter-spacing:.06em;line-height:1.5}
+.hol-inset{position:absolute;left:0;bottom:0;width:34%;margin:0;padding:7px 7px 0;background:#fbf5ea;border-radius:6px;transform:rotate(-4deg);box-shadow:0 22px 40px -18px #000b}
+.hol-inset img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.hol-inset>span{display:block;padding:7px 2px 8px;text-align:center;font-size:12px;line-height:1.3;color:var(--h-ink)}
+.hol-inset .en{display:block;font-size:10px;color:var(--h-muted)}
+.hol-hero-art figcaption{margin:14px 0 0 38%;text-align:right;font-size:12.5px;line-height:1.6;color:#f6eee0b3}
+.hol-hero-art figcaption .en{display:block;font-size:11.5px;opacity:.85}
+
+/* Sections */
+.hol-section{padding-block:104px 0}
+.hol-head{max-width:780px;margin-bottom:46px}
+.hol-head h2{margin:0 0 20px;font-size:clamp(30px,3.3vw,44px);font-weight:600;line-height:1.3;letter-spacing:.02em;color:var(--h-ink)}
+.hol-head h2 .en{margin-top:10px;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:var(--h-red)}
+.hol-head p{margin:0 0 8px;font-size:17px;line-height:1.85;color:var(--h-muted)}
+
+/* Services */
+.hol-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.hol-service{--c:var(--h-red);position:relative;min-width:0;padding:34px 30px 30px;border:1px solid var(--h-line);border-radius:20px;background:var(--h-card);box-shadow:0 1px 0 #fff inset,0 26px 50px -40px #5a3a1a73}
+.hol-service::before{content:"";position:absolute;top:-1px;left:30px;width:56px;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+.hol-service:nth-child(2){--c:var(--h-green)}
+.hol-service:nth-child(3){--c:var(--h-gold)}
+.hol-icon{display:grid;place-items:center;width:46px;height:46px;margin-bottom:22px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+.hol-icon svg{width:24px;height:24px}
+.hol-service h3{margin:0 0 6px;font-size:25px;font-weight:600;line-height:1.3}
+.hol-service h3 .en{margin-top:4px;font-size:15px;color:var(--h-muted)}
+.hol-chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.hol-chips li{display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border:1px solid #eadfcb;border-radius:999px;background:var(--h-cream);font-size:14.5px;line-height:1.35}
+.hol-chips li .en{font-size:11.5px;color:var(--h-muted)}
+.hol-more{margin:20px 0 0;font-size:13.5px;color:var(--h-muted)}
+.hol-scope{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:28px 0 0;padding:22px 26px;border:1px dashed #c4a06299;border-radius:16px;background:#fffaf2b3}
+.hol-scope::before{content:"✦";grid-row:span 2;color:var(--h-gold);font-size:18px;line-height:1.5}
+.hol-scope p{margin:0;max-width:none;font-size:15.5px;line-height:1.8}
+.hol-scope p.en{font-size:13.5px}
+
+/* Holiday samples */
+.hol-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
+.hol-sample{min-width:0;margin:0;padding:10px 10px 16px;border:1px solid var(--h-line);border-radius:18px;background:var(--h-card);box-shadow:0 26px 50px -42px #5a3a1a80}
+.hol-frame{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:11px;background:var(--h-cream-2)}
+.hol-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.hol-frame .hol-tag{top:10px;right:10px;font-size:11px}
+.hol-sample figcaption{padding:14px 6px 0;font-family:var(--zh-serif);font-size:17px;line-height:1.35}
+.hol-sample figcaption .en{display:block;margin-top:3px;font-size:12.5px;color:var(--h-muted)}
+.hol-gallery-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;margin:30px 0 0;font-size:14px;color:var(--h-muted)}
+.hol-gallery-note p{margin:0}
+
+/* Steps */
+.hol-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
+.hol-steps li{min-width:0;padding-top:20px;border-top:1px solid var(--h-gold)}
+.hol-num{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--h-red)}
+.hol-steps h3{margin:10px 0 10px;font-size:21px;font-weight:600;line-height:1.35}
+.hol-steps h3 .en{margin-top:2px;font-size:14px;color:var(--h-muted)}
+.hol-steps p{margin:0 0 6px;font-size:15px;line-height:1.8;color:var(--h-muted)}
+.hol-steps p.en{font-size:13px}
+.hol-nopay{margin:34px 0 0;padding:16px 22px;border-left:2px solid var(--h-red);background:#fffaf2b3;font-size:15px;color:var(--h-ink);max-width:none}
+.hol-nopay .en{display:block;font-size:13px;color:var(--h-muted)}
+
+/* Contact */
+.hol-contact{position:relative;isolation:isolate;overflow:hidden;margin-top:104px;padding:76px 56px 60px;border-radius:28px;color:#f8efe0;
+  background:radial-gradient(640px 380px at 100% 0,#c4a06238,transparent 64%),linear-gradient(165deg,#84222f 0%,#6a1824 55%,#541320 100%);box-shadow:0 46px 80px -56px #3a0c1499}
+.hol-contact::before{content:"";position:absolute;inset:12px;border:1px solid #e6cf9c59;border-radius:20px;pointer-events:none}
+.hol-contact-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:start}
+.hol-contact .hol-kicker{color:var(--h-gold-soft)}
+.hol-contact .hol-kicker .en{color:#e6cf9cb3}
+.hol-contact h2{margin:0 0 18px;font-size:clamp(30px,3.2vw,42px);font-weight:600;line-height:1.3;color:#fdf6e8}
+.hol-contact h2 .en{margin-top:10px;font-size:clamp(18px,1.6vw,21px);color:var(--h-gold-soft)}
+.hol-contact-copy>p{font-size:16.5px;line-height:1.85;color:#f8efe0e6}
+.hol-contact-copy>p.en{font-size:14px;color:#f8efe0a6}
+.hol-contact .button.primary{background:linear-gradient(180deg,#e7c98c,#c9a262);border-color:#dcbb7a;color:#2a1c0e;margin:8px 0 6px}
+.hol-qr{display:flex;align-items:center;gap:22px;max-width:460px;margin:26px 0 22px;padding:14px 22px 14px 14px;border-radius:18px;background:#fbf5ea;color:var(--h-ink)}
+.hol-qr img{display:block;flex:0 0 172px;width:172px;height:auto;border-radius:10px}
+.hol-qr figcaption{min-width:0}
+.hol-qr strong{display:block;font-family:var(--zh-serif);font-size:22px;font-weight:600;line-height:1.3}
+.hol-qr .en{display:block;margin-top:4px;font-size:13px;color:var(--h-muted)}
+.hol-qr small{display:block;margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--h-muted)}
+.hol-mail{color:#f8efe0;font-size:14.5px;text-decoration-color:#e6cf9c80}
+.holiday .hol-form{border:0;border-radius:20px;padding:34px;background:var(--h-card);color:var(--h-ink);box-shadow:0 30px 60px -40px #000a}
+.hol-form label{font-size:14.5px}
+.hol-form label .en{font-size:12px;color:var(--h-muted);margin-left:4px}
+.hol-form :is(input,select,textarea){background:#fff;border-color:#d9c9ad;border-radius:10px}
+.hol-form :is(input,select,textarea):focus-visible{outline-color:var(--h-red)}
+.hol-form .consent{font-size:13.5px;color:var(--h-ink)}
+.hol-form .consent .en{display:block;margin:2px 0 0;font-size:12px}
+.hol-form .consent input{accent-color:var(--h-red)}
+.hol-form .fine{color:var(--h-muted)}
+.hol-form .button{width:100%}
+
+/* FAQ */
+.hol-faq details,.hol-faq>p{max-width:860px}
+.holiday .hol-faq summary{font-size:20px;font-weight:600}
+.holiday .hol-faq summary .en{display:block;margin-top:2px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:15px;color:var(--h-muted)}
+.hol-faq details p{max-width:none;font-size:15.5px;line-height:1.85}
+.hol-faq details p.en{margin-top:6px;font-size:14px}
+.hol-faq>p:last-child{margin-top:28px}
+
+/* Footer */
+.holiday footer{margin-top:104px;border-top-color:var(--h-gold)}
+.hol-foot-links{font-size:13px;color:var(--h-muted);margin-bottom:12px}
+
+/* Holiday portrait page: Chinese headings sit on the existing layout. */
+.holiday .pet-hero h1{line-height:1.2;font-weight:600;letter-spacing:.02em;font-size:clamp(38px,4.2vw,58px)}
+.holiday .pet-hero h1 .en{margin-top:14px;font-size:.42em;line-height:1.35;color:var(--h-red)}
+.holiday .section-head h2,.holiday .faq h2,.holiday .inquiry-layout h2{font-weight:600;line-height:1.3;letter-spacing:.02em;font-size:clamp(30px,3.3vw,44px)}
+.holiday .section-head h2 .en,.holiday .faq h2 .en,.holiday .inquiry-layout h2 .en{margin-top:10px;font-size:.48em;line-height:1.4;color:var(--h-red)}
+.holiday .steps h3,.holiday .packages h3{font-weight:600;line-height:1.3}
+.holiday .steps h3 .en,.holiday .packages h3 .en{margin-top:4px;font-size:.6em;color:var(--h-muted)}
+.holiday .packages h3{font-size:30px}
+.holiday .faq summary{font-weight:600}
+.holiday .faq summary .en{display:block;margin-top:2px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:15px;color:var(--h-muted)}
+.holiday .pet-contact{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:8px 0 18px}
+/* FAQ page */
+.holiday .text-hero h1{font-weight:600;font-size:clamp(38px,4.6vw,60px);line-height:1.2;letter-spacing:.02em}
+.holiday .text-hero h1 .en{margin-top:14px;font-size:.42em;line-height:1.35;color:var(--h-red)}
+.holiday .faq details p{max-width:none}
+.holiday .faq details p.en{margin-top:6px;font-size:14px}
+
+@media(max-width:1100px){
+  .hol-hero-card{padding:80px 44px 48px}
+  .hol-hero-grid{column-gap:40px}
+  .hol-contact{padding:70px 40px 52px}
+  .hol-contact-grid{gap:40px}
+  .hol-qr img{flex-basis:140px;width:140px}
+}
+@media(max-width:950px){
+  .holiday nav{gap:12px 22px}
+  .hol-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "art" "body"}
+  .hol-hero-art{margin:30px 0 4px;max-width:640px}
+  .hol-hero-art figcaption{margin-left:40%}
+  .hol-services{grid-template-columns:minmax(0,1fr);max-width:640px}
+  .hol-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hol-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
+  .hol-contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hol-section{padding-top:80px}
+  .hol-contact{margin-top:80px}
+}
+@media(min-width:951px){.hol-sample:nth-child(even){margin-top:40px}}
+@media(max-width:600px){
+  .holiday .site-header{padding-block:18px 14px;gap:14px}
+  .holiday nav{gap:10px 20px}
+  .holiday nav a{font-size:14px}
+  .holiday .nav-cta{padding:6px 14px}
+  .hol-hero-card{padding:62px 20px 28px;border-radius:22px}
+  .hol-hero-card::before{inset:8px;border-radius:16px}
+  .garland{top:8px;left:8px;width:calc(100% - 16px);height:44px}
+  .hol-hero h1{font-size:33px;letter-spacing:.02em}
+  .hol-hero h1 .en{font-size:17px;margin-top:12px}
+  .hol-lead{font-size:16px;line-height:1.85;margin-top:8px}
+  .hol-actions{gap:12px;margin:24px 0 22px}
+  .hol-actions .button{width:100%}
+  .hol-stage{padding:0 0 30px 18px}
+  .hol-inset{width:36%;padding:5px 5px 0}
+  .hol-inset>span{font-size:10.5px;padding:5px 0 6px}
+  .hol-inset .en{font-size:9px}
+  .hol-hero-art figcaption{margin-left:42%;font-size:11.5px}
+  .hol-hero-art figcaption .en{font-size:10.5px}
+  .hol-tag{top:9px;right:9px;font-size:10.5px;padding:3px 9px}
+  .hol-section{padding-top:68px}
+  .hol-head{margin-bottom:30px}
+  .hol-head h2{font-size:28px}
+  .hol-head p{font-size:15.5px}
+  .hol-service{padding:28px 22px 24px}
+  .hol-chips li{font-size:14px;padding:6px 11px}
+  .hol-scope{padding:18px;gap:4px 12px}
+  .hol-scope p{font-size:14.5px}
+  .hol-gallery{gap:12px}
+  .hol-sample{padding:6px 6px 12px;border-radius:14px}
+  .hol-frame{border-radius:9px}
+  .hol-frame .hol-tag{top:7px;right:7px;font-size:9.5px;padding:2px 7px}
+  .hol-sample figcaption{padding:10px 4px 0;font-size:15px}
+  .hol-sample figcaption .en{font-size:11px}
+  .hol-steps{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hol-contact{margin-top:68px;padding:56px 20px 24px;border-radius:22px}
+  .hol-contact::before{inset:8px;border-radius:16px}
+  .hol-qr{flex-direction:column;align-items:center;text-align:center;padding:18px 16px 16px;gap:14px}
+  .hol-qr img{flex-basis:auto;width:200px}
+  .holiday .hol-form{padding:24px 18px}
+  .holiday .hol-faq summary{font-size:18px}
+  .holiday footer{margin-top:72px}
+  .holiday .pet-hero h1{font-size:34px}
+  .holiday .section-head h2,.holiday .faq h2,.holiday .inquiry-layout h2{font-size:28px}
+}

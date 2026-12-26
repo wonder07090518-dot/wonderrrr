@@ -80,6 +80,16 @@
   ],
   "redirects": [
     {
+      "source": "/stripe-test.html",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/stripe-test",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
       "source": "/christmas-pet-portrait.html",
       "destination": "/christmas-pet-portrait",
       "statusCode": 308

@@ -1,19 +1,22 @@
 # Wonder Lab
 
-Wonder Lab is an inquiry-only listing-image studio for physical products such as home accessories and decor. It is not a self-serve unlimited image generator. Real product photos are the source of truth; AI may assist backgrounds, layouts and lifestyle scenes, followed by human review.
+Wonder Lab is an inquiry-only AI-assisted design studio. The homepage is bilingual (Chinese first, English second): images, design and documents, custom made — for Christmas and New Year and all year round. It is not a self-serve image generator. A person reviews and retouches the work; AI may assist.
 
 Canonical site: https://www.wonderadlab.com/
-Contact: wonder07090518@gmail.com
-Payment: PayPal invoice after a project is accepted. Inquiries are not payments.
+Contact: WeChat QR code and inquiry form on the homepage; wonder07090518@gmail.com
+Payment: this website does not take payments. Inquiries are not payments; scope, price and timing are agreed directly with the studio before work starts.
 
-# Packages
+# What we make
 
-Trial — US$19: 1 infographic or 3 white-background images; no revision round.
-Standard — US$59: 5 images (1 main, 3 infographics and 1 lifestyle); one revision round.
-Complete — US$129: 7 images and a store banner; two revision rounds.
-First preview in about 48 hours after confirmed payment and complete materials; complex items agreed separately.
-Holiday lifestyle scenes can be included in Standard and Complete packs if requested; the product itself is not changed.
-Christmas pet portrait: https://www.wonderadlab.com/christmas-pet-portrait — A person selects and retouches each portrait; AI may assist. A free watermarked preview is emailed within 24 hours after we receive a usable photo. A single unmarked high-resolution portrait is US$9; the Christmas set is US$15 for 3 portraits, a phone wallpaper and a greeting card, all digital files. Each extra pet is +US$5. After you accept the preview and confirm your option in writing, the studio sends a PayPal payment link. Work on unmarked files starts only after payment is confirmed, and final JPG or PNG files are emailed within 24 hours after payment confirmation. There is no physical shipping. This is not an instant generator. For Christmas use, send a usable photo by 22 December 2026 and complete payment by 23 December 2026 (America/Toronto). Later inquiries can still be accepted, but delivery before Christmas Day is not promised. Inquiry only. Etsy packages cover additional listing images only; retain the required unedited photo of the actual item against a real background separately.
+Portraits and avatars: people, couples, family portraits, chibi style, pet portraits, holiday-themed portraits, avatars, stickers, photo retouching.
+Design: posters, social media covers, business card designs, e-cards, wallpapers, logos, product images.
+Documents and writing: copywriting, résumés, Word / Excel / PPT, web page prototypes (designs, not live websites), subtitles.
+Digital files only. No video, printing, physical products or app development. No same-day delivery promise and no guaranteed results.
+Holiday portraits of people and pets: https://www.wonderadlab.com/christmas-pet-portrait — watermarked preview first, digital JPG or PNG files, no physical shipping.
+
+# Listing image packs
+
+Listing image packs for Amazon, Etsy and Shopify are described on the platform pages: Trial US$19, Standard US$59, Complete US$129. Real product photos are the source of truth; the product itself is not changed. Etsy packages cover additional listing images only; retain the required unedited photo of the actual item against a real background separately.
 
 # Pages
 
@@ -21,7 +24,7 @@ Homepage: https://www.wonderadlab.com/
 Amazon listing images: https://www.wonderadlab.com/amazon-listing-images.html
 Etsy listing images: https://www.wonderadlab.com/etsy-listing-images.html
 Shopify product images: https://www.wonderadlab.com/shopify-product-images.html
-Christmas pet portrait: https://www.wonderadlab.com/christmas-pet-portrait
+Holiday portraits (people and pets): https://www.wonderadlab.com/christmas-pet-portrait
 FAQ: https://www.wonderadlab.com/faq.html
 Privacy: https://www.wonderadlab.com/privacy.html
 Guides: https://www.wonderadlab.com/guides/
